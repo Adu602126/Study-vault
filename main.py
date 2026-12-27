@@ -6,7 +6,7 @@ from fastapi import FastAPI, HTTPException, Header, Request, Query, UploadFile, 
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel
-from typing import List, Dict, Any, Optional
+from typing import List, Dict, Any, Optional, Literal
 
 import database
 import dossier_manager
@@ -672,7 +672,7 @@ def add_topic_note(topic_id: int, req: TopicNoteRequest):
     return {"status": "saved", "dossier": updated_dossier}
 
 @app.get("/api/topic/{topic_id}/download-dossier")
-def download_topic_dossier(topic_id: int, format: str = Query("markdown", enum=["markdown", "json"])):
+def download_topic_dossier(topic_id: int, format: Literal["markdown", "json"] = Query("markdown")):
     """Allows user to download the dedicated topic submission file anytime."""
     conn = database.get_connection()
     cursor = conn.cursor()
