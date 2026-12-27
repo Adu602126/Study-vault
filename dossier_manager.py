@@ -1,10 +1,21 @@
 import os
 import json
 import re
+import shutil
 from datetime import datetime
 from typing import Dict, Any, List, Optional
 
-RECORDS_DIR = os.path.join(os.path.dirname(__file__), "records")
+_BASE_DIR = os.path.dirname(__file__)
+_DATA_DIR = os.environ.get("STUDY_DATA_DIR", "").strip()
+if _DATA_DIR:
+    os.makedirs(_DATA_DIR, exist_ok=True)
+    _SEEDED_RECORDS = os.path.join(_BASE_DIR, "records")
+    RECORDS_DIR = os.path.join(_DATA_DIR, "records")
+    if not os.path.exists(RECORDS_DIR) and os.path.exists(_SEEDED_RECORDS):
+        shutil.copytree(_SEEDED_RECORDS, RECORDS_DIR)
+else:
+    RECORDS_DIR = os.path.join(_BASE_DIR, "records")
+
 TOPICS_DIR = os.path.join(RECORDS_DIR, "topics")
 USERS_DIR = os.path.join(RECORDS_DIR, "users")
 PRESENTATIONS_DIR = os.path.join(RECORDS_DIR, "presentations")

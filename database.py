@@ -1,11 +1,21 @@
 import sqlite3
 import json
 import os
+import shutil
 import hashlib
 from typing import Dict, Any, List, Optional
 import dossier_manager
 
-DB_FILE = os.path.join(os.path.dirname(__file__), "study_arena.db")
+_BASE_DIR = os.path.dirname(__file__)
+_DATA_DIR = os.environ.get("STUDY_DATA_DIR", "").strip()
+if _DATA_DIR:
+    os.makedirs(_DATA_DIR, exist_ok=True)
+    _SEEDED_DB = os.path.join(_BASE_DIR, "study_arena.db")
+    DB_FILE = os.path.join(_DATA_DIR, "study_arena.db")
+    if not os.path.exists(DB_FILE) and os.path.exists(_SEEDED_DB):
+        shutil.copy2(_SEEDED_DB, DB_FILE)
+else:
+    DB_FILE = os.path.join(_BASE_DIR, "study_arena.db")
 
 def get_connection():
     conn = sqlite3.connect(DB_FILE)
