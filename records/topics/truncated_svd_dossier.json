@@ -1,0 +1,22 @@
+{
+  "topic_name": "Truncated SVD",
+  "monster_name": "Truncated SVD",
+  "monster_title": "The Low-Rank Harbinger",
+  "category": "General",
+  "stage": 4,
+  "rarity": "EPIC",
+  "weaknesses": [
+    "Non-interpretable negative latent factors",
+    "Does not perform centering (unlike PCA)",
+    "SVD computation cost on massive ranks"
+  ],
+  "abilities": {
+    "ability": "Low-Rank Insight",
+    "special_move": "Rank Cut",
+    "signature_power": "Singular Mastery",
+    "passive_ability": "Compression Aura"
+  },
+  "created_at": "2026-11-20T11:15:30.897766",
+  "total_submissions": 0,
+  "submissions": []
+}

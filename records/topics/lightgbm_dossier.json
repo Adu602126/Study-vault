@@ -1,0 +1,22 @@
+{
+  "topic_name": "LightGBM",
+  "monster_name": "LightGBM",
+  "monster_title": "The Gradient Light",
+  "category": "General",
+  "stage": 4,
+  "rarity": "MYTHIC",
+  "weaknesses": [
+    "Leaf-wise growth can cause severe overfitting on small datasets",
+    "Sensitive to max_depth when dataset is small",
+    "Sub-optimal categorical splitting on highly cardinality strings without high min_child_samples"
+  ],
+  "abilities": {
+    "ability": "Leaf Intelligence",
+    "special_move": "Gradient Surge",
+    "signature_power": "Light Boost",
+    "passive_ability": "Efficiency Mastery"
+  },
+  "created_at": "2026-11-20T11:23:46.760455",
+  "total_submissions": 0,
+  "submissions": []
+}

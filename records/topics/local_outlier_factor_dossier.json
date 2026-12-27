@@ -1,0 +1,22 @@
+{
+  "topic_name": "Local Outlier Factor",
+  "monster_name": "Local Outlier Factor",
+  "monster_title": "The Anomaly Chameleon",
+  "category": "General",
+  "stage": 3,
+  "rarity": "EPIC",
+  "weaknesses": [
+    "Curse of dimensionality on distance metrics",
+    "Difficult k-neighbor parameter selection",
+    "O(N^2) pairwise distance overhead"
+  ],
+  "abilities": {
+    "ability": "Outlier Perception",
+    "special_move": "Isolation Aura",
+    "signature_power": "Density Shield",
+    "passive_ability": "Neighborhood Watch"
+  },
+  "created_at": "2026-11-20T11:15:30.872607",
+  "total_submissions": 0,
+  "submissions": []
+}

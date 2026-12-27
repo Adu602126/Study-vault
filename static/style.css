@@ -1,0 +1,435 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=Cinzel+Decorative:wght@700;900&display=swap');
+
+:root {
+  --gold-glow: rgba(245, 197, 24, 0.6);
+  --gold-border: #d4af37;
+  --purple-glow: rgba(168, 85, 247, 0.6);
+  --cyan-glow: rgba(56, 189, 248, 0.6);
+  --dark-bg: #090a10;
+  --card-bg: #12131f;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--dark-bg);
+  background-image: 
+    radial-gradient(circle at 20% 20%, rgba(88, 28, 135, 0.25) 0%, transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(30, 58, 138, 0.25) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.8) 0%, #06070b 100%);
+  color: #f1f5f9;
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.font-cinzel {
+  font-family: 'Cinzel', serif;
+}
+
+.font-cinzel-dec {
+  font-family: 'Cinzel Decorative', cursive, serif;
+}
+
+/* Ornate Gold Border for Cards */
+.card-frame {
+  position: relative;
+  background: linear-gradient(145deg, #181926 0%, #0d0e17 100%);
+  border: 3px solid #b8860b;
+  border-radius: 18px;
+  box-shadow: 
+    0 0 15px rgba(212, 175, 55, 0.3),
+    inset 0 0 12px rgba(212, 175, 55, 0.2),
+    0 20px 40px rgba(0, 0, 0, 0.8);
+  transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.card-frame::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  border-radius: 14px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* 3D Holographic Foil Glare */
+.holo-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  pointer-events: none;
+  z-index: 7;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(250, 204, 21, 0.25) 20%,
+    rgba(168, 85, 247, 0.3) 40%,
+    rgba(56, 189, 248, 0.3) 60%,
+    transparent 80%
+  );
+  mix-blend-mode: color-dodge;
+}
+
+.card-frame:hover .holo-glare {
+  opacity: 1;
+}
+
+/* Holographic shine sweep on hover */
+.card-frame::after {
+  content: '';
+  position: absolute;
+  top: -150%;
+  left: -150%;
+  width: 400%;
+  height: 400%;
+  background: linear-gradient(
+    45deg,
+    transparent 45%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(168, 85, 247, 0.15) 52%,
+    rgba(56, 189, 248, 0.15) 54%,
+    transparent 58%
+  );
+  transform: rotate(25deg);
+  pointer-events: none;
+  transition: all 0.8s ease;
+  z-index: 6;
+}
+
+.card-frame:hover::after {
+  top: 50%;
+  left: 50%;
+}
+
+.card-frame:hover {
+  box-shadow: 
+    0 0 25px rgba(212, 175, 55, 0.5),
+    0 0 40px rgba(168, 85, 247, 0.4),
+    0 25px 50px rgba(0, 0, 0, 0.9);
+}
+
+/* Ghost Boss Spectral Aura */
+@keyframes ghost-flicker {
+  0%, 100% {
+    box-shadow: 0 0 25px rgba(56, 189, 248, 0.7), 0 0 50px rgba(168, 85, 247, 0.5), inset 0 0 20px rgba(56, 189, 248, 0.4);
+    border-color: #38bdf8;
+  }
+  50% {
+    box-shadow: 0 0 45px rgba(168, 85, 247, 0.8), 0 0 70px rgba(56, 189, 248, 0.6), inset 0 0 30px rgba(168, 85, 247, 0.5);
+    border-color: #c084fc;
+  }
+}
+
+.ghost-boss-active {
+  animation: ghost-flicker 2.5s infinite ease-in-out !important;
+  border-width: 3px !important;
+}
+
+/* Ascension Glow for Hero Card */
+@keyframes celestial-pulse {
+  0%, 100% {
+    box-shadow: 0 0 25px rgba(234, 179, 8, 0.8), 0 0 50px rgba(236, 72, 153, 0.5);
+    border-color: #facc15;
+  }
+  50% {
+    box-shadow: 0 0 45px rgba(236, 72, 153, 0.8), 0 0 70px rgba(234, 179, 8, 0.7);
+    border-color: #f472b6;
+  }
+}
+
+.hero-ascended-active {
+  animation: celestial-pulse 3s infinite ease-in-out !important;
+}
+
+/* Celestial & Legendary Badges */
+.badge-legendary {
+  background: radial-gradient(circle, #f59e0b 0%, #b45309 100%);
+  border: 1.5px solid #fde68a;
+  color: #fffbeb;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.8);
+}
+
+.badge-mythic {
+  background: radial-gradient(circle, #ec4899 0%, #831843 100%);
+  border: 1.5px solid #fbcfe8;
+  color: #fff;
+  box-shadow: 0 0 14px rgba(236, 72, 153, 0.85);
+}
+
+.badge-celestial {
+  background: linear-gradient(135deg, #38bdf8 0%, #ec4899 50%, #eab308 100%);
+  border: 1.5px solid #ffffff;
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.9);
+  text-shadow: 0 0 4px #000;
+}
+
+/* Ornate Corner Accents */
+.corner-accent {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: #ffd700;
+  z-index: 10;
+}
+.corner-tl { top: 6px; left: 6px; border-top: 2px solid #ffd700; border-left: 2px solid #ffd700; }
+.corner-tr { top: 6px; right: 6px; border-top: 2px solid #ffd700; border-right: 2px solid #ffd700; }
+.corner-bl { bottom: 6px; left: 6px; border-bottom: 2px solid #ffd700; border-left: 2px solid #ffd700; }
+.corner-br { bottom: 6px; right: 6px; border-bottom: 2px solid #ffd700; border-right: 2px solid #ffd700; }
+
+/* Rarity Badges */
+.badge-epic {
+  background: radial-gradient(circle, #7e22ce 0%, #3b0764 100%);
+  border: 1.5px solid #d8b4fe;
+  color: #f3e8ff;
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.8);
+}
+
+.badge-stage {
+  background: radial-gradient(circle, #1e293b 0%, #0f172a 100%);
+  border: 1.5px solid #eab308;
+  color: #fef08a;
+}
+
+/* Stat Grid */
+.stat-pill {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  backdrop-filter: blur(4px);
+}
+
+/* Health Bar & Progress Bar */
+.hp-bar-fill {
+  transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.4s ease;
+}
+
+.progress-bar-glow {
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+}
+
+/* Floating Damage Animation */
+@keyframes float-damage {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(0.9);
+  }
+  30% {
+    transform: translateY(-25px) scale(1.3);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-60px) scale(1);
+  }
+}
+
+.damage-popup {
+  animation: float-damage 1.2s forwards ease-out;
+  pointer-events: none;
+  font-family: 'Cinzel', serif;
+  text-shadow: 0 0 15px #ef4444, 0 0 5px #000;
+}
+
+/* Shake on hit */
+@keyframes shake-hit {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px) rotate(-1deg); }
+  40% { transform: translateX(8px) rotate(1deg); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+.shake-active {
+  animation: shake-hit 0.5s ease-in-out;
+}
+
+/* Glassmorphism Panels */
+.glass-panel {
+  background: rgba(18, 20, 32, 0.75);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-gold {
+  background: rgba(22, 21, 34, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0c14;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Pulse animation for recording */
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+  50% { box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
+}
+
+.pulse-record {
+  animation: pulse-red 1.8s infinite;
+}
+
+/* Socratic Boss Counter-Attack HUD */
+.counter-attack-box {
+  background: linear-gradient(135deg, rgba(88, 28, 135, 0.4) 0%, rgba(15, 23, 42, 0.95) 100%);
+  border: 1.5px solid #a855f7;
+  box-shadow: 0 0 25px rgba(168, 85, 247, 0.4);
+}
+
+/* Debuff Banner */
+.debuff-pill {
+  background: linear-gradient(90deg, rgba(225, 29, 72, 0.25) 0%, rgba(15, 23, 42, 0.8) 100%);
+  border: 1px solid #f43f5e;
+}
+
+/* Printable Physical Trading Card Styles */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-card-stage, #printable-card-stage * {
+    visibility: visible;
+  }
+  #printable-card-stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    background: transparent !important;
+  }
+}
+
+.trading-card-print {
+  width: 2.5in;
+  height: 3.5in;
+  border: 2px solid #d4af37;
+  border-radius: 12px;
+  background: #0f172a;
+  color: #fff;
+  padding: 8px;
+  box-sizing: border-box;
+  page-break-inside: avoid;
+}
+
+/* ==================================================== */
+/* CAMPAIGN REALM MAP STYLES                            */
+/* ==================================================== */
+
+.realm-tab-btn {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  color: #94a3b8;
+  cursor: pointer;
+  user-select: none;
+}
+
+.realm-tab-btn:hover {
+  background: rgba(30, 41, 59, 0.9);
+  color: #e2e8f0;
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+.realm-tab-btn.active {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), rgba(6, 182, 212, 0.3));
+  border-color: #10b981;
+  color: #a7f3d0;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.25);
+}
+
+.map-boss-node {
+  position: relative;
+  border-radius: 14px;
+  background: #090b14;
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Active / Living State ("Malove") */
+.map-node-active {
+  border: 1px solid rgba(16, 185, 129, 0.5);
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.15), 0 4px 10px rgba(0, 0, 0, 0.6);
+}
+
+.map-node-active:hover {
+  transform: translateY(-4px) scale(1.02);
+  border-color: #34d399;
+  box-shadow: 0 0 25px rgba(52, 211, 153, 0.35), 0 10px 20px rgba(0, 0, 0, 0.8);
+}
+
+.map-node-active .node-aura {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 20%, rgba(52, 211, 153, 0.12), transparent 70%);
+  animation: pulseAura 3s ease-in-out infinite alternate;
+}
+
+@keyframes pulseAura {
+  0% { opacity: 0.4; }
+  100% { opacity: 0.9; }
+}
+
+/* Defeated State ("Black / Darkened") */
+.map-node-defeated {
+  background: #030408 !important;
+  border: 1px solid rgba(185, 28, 28, 0.4) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+  filter: grayscale(100%) brightness(38%) contrast(125%);
+  transition: filter 0.3s ease, border-color 0.3s ease;
+}
+
+.map-node-defeated:hover {
+  filter: grayscale(80%) brightness(55%) contrast(115%);
+  border-color: rgba(239, 68, 68, 0.7) !important;
+  transform: translateY(-2px);
+}
+
+.map-node-defeated .defeated-stamp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  border: 2px dashed rgba(239, 68, 68, 0.9);
+  background: rgba(15, 23, 42, 0.9);
+  color: #f87171;
+  font-family: 'Cinzel', serif;
+  font-weight: 900;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  padding: 4px 10px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  z-index: 10;
+  pointer-events: none;
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+}

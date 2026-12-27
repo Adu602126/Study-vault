@@ -1,0 +1,22 @@
+{
+  "topic_name": "Gradient Boosting",
+  "monster_name": "Gradient Boosting",
+  "monster_title": "The Boosting Phoenix",
+  "category": "General",
+  "stage": 1,
+  "rarity": "LEGENDARY",
+  "weaknesses": [
+    "Sensitive to outliers (loss squaring in regression)",
+    "Sequential training bottleneck (cannot parallelize tree building)",
+    "Prone to overfitting if learning rate / tree depth is too high"
+  ],
+  "abilities": {
+    "ability": "Boosted Strength",
+    "special_move": "Gradient Inferno",
+    "signature_power": "Boosting Inferno",
+    "passive_ability": "Sequential Wisdom"
+  },
+  "created_at": "2026-11-20T11:23:46.742509",
+  "total_submissions": 0,
+  "submissions": []
+}

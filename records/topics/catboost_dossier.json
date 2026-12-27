@@ -1,0 +1,22 @@
+{
+  "topic_name": "CatBoost",
+  "monster_name": "CatBoost",
+  "monster_title": "The Ordered Guardian",
+  "category": "General",
+  "stage": 4,
+  "rarity": "MYTHIC",
+  "weaknesses": [
+    "Slower training on pure continuous feature sets compared to LightGBM",
+    "High memory usage with many categorical combination features",
+    "Sensitive to random permutation order on small sets"
+  ],
+  "abilities": {
+    "ability": "Categorical Sense",
+    "special_move": "Ordered Boost",
+    "signature_power": "Cat Advantage",
+    "passive_ability": "Perfect Balance"
+  },
+  "created_at": "2026-11-20T11:23:46.768717",
+  "total_submissions": 0,
+  "submissions": []
+}

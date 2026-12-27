@@ -1,0 +1,22 @@
+{
+  "topic_name": "DBSCAN",
+  "monster_name": "DBSCAN",
+  "monster_title": "The Density Guardian",
+  "category": "General",
+  "stage": 1,
+  "rarity": "EPIC",
+  "weaknesses": [
+    "Fails on variable density clusters (needs OPTICS)",
+    "Sensitive to eps and min_samples parameters",
+    "Distance degradation in high dimensional data"
+  ],
+  "abilities": {
+    "ability": "Density Sense",
+    "special_move": "Cluster Realm",
+    "signature_power": "Density Dominion",
+    "passive_ability": "Noise Immunity"
+  },
+  "created_at": "2026-11-20T11:23:46.834850",
+  "total_submissions": 0,
+  "submissions": []
+}

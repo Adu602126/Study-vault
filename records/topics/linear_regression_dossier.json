@@ -1,0 +1,23 @@
+{
+  "topic_name": "Linear Regression",
+  "monster_name": "Linear Regression",
+  "monster_title": "The Best-Fit Guardian",
+  "category": "General",
+  "stage": 1,
+  "rarity": "RARE",
+  "weaknesses": [
+    "Multicollinearity",
+    "Heteroscedasticity",
+    "High leverage outliers",
+    "Non-linear relationships"
+  ],
+  "abilities": {
+    "ability": "Fit Line",
+    "special_move": "Least Squares Strike",
+    "signature_power": "Regression Ray",
+    "passive_ability": "Trend Insight"
+  },
+  "created_at": "2026-11-20T11:14:46.527219",
+  "total_submissions": 0,
+  "submissions": []
+}

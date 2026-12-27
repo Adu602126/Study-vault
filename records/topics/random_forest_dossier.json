@@ -1,0 +1,22 @@
+{
+  "topic_name": "Random Forest",
+  "monster_name": "Random Forest",
+  "monster_title": "The Ensemble Grove",
+  "category": "General",
+  "stage": 1,
+  "rarity": "LEGENDARY",
+  "weaknesses": [
+    "Cannot extrapolate beyond training domain",
+    "Biased towards categorical variables with many levels",
+    "Large model file size and memory footprint"
+  ],
+  "abilities": {
+    "ability": "Forest Wisdom",
+    "special_move": "Bagging Strike",
+    "signature_power": "Ensemble Might",
+    "passive_ability": "Variance Reducer"
+  },
+  "created_at": "2026-11-20T11:23:46.715486",
+  "total_submissions": 0,
+  "submissions": []
+}

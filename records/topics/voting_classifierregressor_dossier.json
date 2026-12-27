@@ -1,0 +1,23 @@
+{
+  "topic_name": "Voting Classifier/Regressor",
+  "monster_name": "Voting Classifier / Regressor",
+  "monster_title": "The Council of Minds",
+  "category": "Ensemble Methods",
+  "stage": 4,
+  "rarity": "EPIC",
+  "weaknesses": [
+    "Domination by Correlated Sub-models",
+    "Equal Weighting Pitfalls",
+    "Poor Calibrated Probabilities",
+    "Weak Models Diluting Top Predictors"
+  ],
+  "abilities": {
+    "ability": "Model Council",
+    "special_move": "Majority Strike",
+    "signature_power": "Collective Strength",
+    "passive_ability": "Robust Choice"
+  },
+  "created_at": "2026-11-20T10:38:01.010213",
+  "total_submissions": 0,
+  "submissions": []
+}

@@ -1,0 +1,23 @@
+{
+  "topic_name": "Spectral Clustering",
+  "monster_name": "Spectral Clustering",
+  "monster_title": "The Eigenveil Phantom",
+  "category": "Graph & Manifold Clustering",
+  "stage": 4,
+  "rarity": "EPIC",
+  "weaknesses": [
+    "O(N^3) Eigen-decomposition Complexity",
+    "Affinity Graph Construction Tuning (k-NN vs RBF sigma)",
+    "Outlier Node Sensitivity",
+    "Pre-specified Cluster Count k Requirement"
+  ],
+  "abilities": {
+    "ability": "Spectral Decomposition",
+    "special_move": "Eigenvector Flow",
+    "signature_power": "Spectral Harmony",
+    "passive_ability": "Manifold Sense"
+  },
+  "created_at": "2026-11-20T10:38:01.049895",
+  "total_submissions": 0,
+  "submissions": []
+}

@@ -1,0 +1,23 @@
+{
+  "topic_name": "Isolation Forest",
+  "monster_name": "Isolation Forest",
+  "monster_title": "The Anomaly Hunter",
+  "category": "Anomaly Detection",
+  "stage": 4,
+  "rarity": "LEGENDARY",
+  "weaknesses": [
+    "Axis-Parallel Cut Artifacts",
+    "Ghost Clusters in Dense Swarms",
+    "Irrelevant Noise Features Diluting Paths",
+    "Subsample Parameter Sensitivity"
+  ],
+  "abilities": {
+    "ability": "Anomaly Detector",
+    "special_move": "Isolation Cut",
+    "signature_power": "Anomaly Isolation",
+    "passive_ability": "Forest Sentinel"
+  },
+  "created_at": "2026-11-20T10:38:01.025697",
+  "total_submissions": 0,
+  "submissions": []
+}

@@ -1,0 +1,23 @@
+{
+  "topic_name": "t-SNE",
+  "monster_name": "t-SNE",
+  "monster_title": "The Scatter Serpent",
+  "category": "General",
+  "stage": 4,
+  "rarity": "EPIC",
+  "weaknesses": [
+    "Crowding problem without Student-t distribution",
+    "Non-convex optimization (random initialization variability)",
+    "Perplexity sensitivity",
+    "Does not preserve global distance scales"
+  ],
+  "abilities": {
+    "ability": "Manifold Mapping",
+    "special_move": "Scatter Bloom",
+    "signature_power": "Cluster Harmony",
+    "passive_ability": "Locality Preserver"
+  },
+  "created_at": "2026-11-20T11:23:46.809757",
+  "total_submissions": 0,
+  "submissions": []
+}

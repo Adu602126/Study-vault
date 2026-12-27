@@ -1,0 +1,22 @@
+{
+  "topic_name": "Naive Bayes",
+  "monster_name": "Naive Bayes",
+  "monster_title": "The Probabilistic Oracle",
+  "category": "General",
+  "stage": 1,
+  "rarity": "EPIC",
+  "weaknesses": [
+    "Conditional independence assumption violation",
+    "Zero frequency problem (requires Laplace smoothing)",
+    "Poor probability calibration"
+  ],
+  "abilities": {
+    "ability": "Class Likelihood",
+    "special_move": "Bayes Inference",
+    "signature_power": "Probabilistic Vision",
+    "passive_ability": "Feature Independence"
+  },
+  "created_at": "2026-11-20T11:15:30.775205",
+  "total_submissions": 0,
+  "submissions": []
+}

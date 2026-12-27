@@ -1,0 +1,22 @@
+{
+  "topic_name": "BRICH",
+  "monster_name": "BRICH",
+  "monster_title": "The Balanced Splitter",
+  "category": "General",
+  "stage": 4,
+  "rarity": "LEGENDARY",
+  "weaknesses": [
+    "Spherical cluster bias in CF-trees",
+    "Sensitivity to record order",
+    "Dimensionality scaling limitations"
+  ],
+  "abilities": {
+    "ability": "Balanced Split",
+    "special_move": "Adaptive Split",
+    "signature_power": "Optimal Partition",
+    "passive_ability": "Ensemble Spirit"
+  },
+  "created_at": "2026-11-20T11:15:30.814849",
+  "total_submissions": 0,
+  "submissions": []
+}

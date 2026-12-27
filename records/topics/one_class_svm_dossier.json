@@ -1,0 +1,23 @@
+{
+  "topic_name": "One Class SVM",
+  "monster_name": "One Class SVM",
+  "monster_title": "The Boundary Sentinel",
+  "category": "Anomaly Detection",
+  "stage": 3,
+  "rarity": "LEGENDARY",
+  "weaknesses": [
+    "Nu Hyperparameter Tuning Sensitivity",
+    "RBF Kernel Bandwidth Overfitting",
+    "Curse of Dimensionality in Sparse Spaces",
+    "Contaminated Training Envelopes"
+  ],
+  "abilities": {
+    "ability": "Outlier Guardian",
+    "special_move": "One-Class Shield",
+    "signature_power": "Maximum Margin Mastery",
+    "passive_ability": "Novelty Detector"
+  },
+  "created_at": "2026-11-20T10:38:01.022332",
+  "total_submissions": 0,
+  "submissions": []
+}

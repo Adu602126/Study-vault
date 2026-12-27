@@ -1,0 +1,16 @@
+# Python cache & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.env
+
+# Large personal recorded/uploaded videos (keep folder structure)
+records/presentations/*.webm
+records/presentations/*.mp4
+records/presentations/*.mov
+
+# OS / Editor files
+.DS_Store
+Thumbs.db

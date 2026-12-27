@@ -1,0 +1,22 @@
+{
+  "topic_name": "Principal Component Analysis",
+  "monster_name": "Principal Component Analysis",
+  "monster_title": "The Dimensional Sage",
+  "category": "General",
+  "stage": 4,
+  "rarity": "EPIC",
+  "weaknesses": [
+    "Assumes strictly linear relationships",
+    "High sensitivity to feature scaling",
+    "Orthogonality constraint limitation"
+  ],
+  "abilities": {
+    "ability": "Variance Insight",
+    "special_move": "Projection Strike",
+    "signature_power": "Dimensional Clarity",
+    "passive_ability": "Noise Reduction"
+  },
+  "created_at": "2026-11-20T11:15:30.889394",
+  "total_submissions": 0,
+  "submissions": []
+}

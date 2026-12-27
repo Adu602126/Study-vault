@@ -1,0 +1,22 @@
+{
+  "topic_name": "UMAP",
+  "monster_name": "UMAP",
+  "monster_title": "The Manifold Mapper",
+  "category": "General",
+  "stage": 4,
+  "rarity": "EPIC",
+  "weaknesses": [
+    "Non-deterministic embeddings without fixed seed",
+    "Distortion of inter-cluster global distances",
+    "Computationally intensive optimization"
+  ],
+  "abilities": {
+    "ability": "Manifold Learning",
+    "special_move": "UMAP Projection",
+    "signature_power": "Topological Insight",
+    "passive_ability": "Locality Focus"
+  },
+  "created_at": "2026-11-20T11:15:30.913038",
+  "total_submissions": 0,
+  "submissions": []
+}

@@ -1,0 +1,23 @@
+{
+  "topic_name": "Independent Component Analysis",
+  "monster_name": "Independent Component Analysis (ICA)",
+  "monster_title": "The Signal Seer",
+  "category": "Blind Source Separation",
+  "stage": 4,
+  "rarity": "EPIC",
+  "weaknesses": [
+    "Gaussian Source Indeterminacy",
+    "Ambiguity in Component Sign and Order",
+    "Nonlinear Mixing Failure",
+    "Vulnerability to Sensor Noise"
+  ],
+  "abilities": {
+    "ability": "Latent Separation",
+    "special_move": "Component Burst",
+    "signature_power": "Independence",
+    "passive_ability": "Decorrelated Mind"
+  },
+  "created_at": "2026-11-20T10:38:01.033096",
+  "total_submissions": 0,
+  "submissions": []
+}

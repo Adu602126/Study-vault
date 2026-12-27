@@ -1,0 +1,22 @@
+{
+  "topic_name": "Stacking",
+  "monster_name": "Stacking",
+  "monster_title": "The Meta Gorilla",
+  "category": "General",
+  "stage": 4,
+  "rarity": "EPIC",
+  "weaknesses": [
+    "Target leakage if out-of-fold predictions aren't used",
+    "High computational training complexity",
+    "Meta-learner overfitting"
+  ],
+  "abilities": {
+    "ability": "Model Stacking",
+    "special_move": "Stack Boost",
+    "signature_power": "Meta Fusion",
+    "passive_ability": "Generalization"
+  },
+  "created_at": "2026-11-20T11:15:30.841551",
+  "total_submissions": 0,
+  "submissions": []
+}

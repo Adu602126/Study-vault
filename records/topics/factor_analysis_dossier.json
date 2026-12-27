@@ -1,0 +1,23 @@
+{
+  "topic_name": "Factor Analysis",
+  "monster_name": "Factor Analysis",
+  "monster_title": "The Latent Guardian",
+  "category": "Latent Variable Models",
+  "stage": 4,
+  "rarity": "EPIC",
+  "weaknesses": [
+    "Factor Rotational Indeterminacy",
+    "Linearity Constraint on Latent Factors",
+    "Gaussian Residual Assumption",
+    "Separating Specific vs Common Variance"
+  ],
+  "abilities": {
+    "ability": "Latent Extraction",
+    "special_move": "Factor Projection",
+    "signature_power": "Factor Insight",
+    "passive_ability": "Dimensional Harmony"
+  },
+  "created_at": "2026-11-20T10:38:01.031400",
+  "total_submissions": 0,
+  "submissions": []
+}

@@ -1,0 +1,22 @@
+{
+  "topic_name": "Quantile Regression",
+  "monster_name": "Quantile Regression",
+  "monster_title": "The Unseen Path Seer",
+  "category": "General",
+  "stage": 3,
+  "rarity": "LEGENDARY",
+  "weaknesses": [
+    "Quantile crossing problem",
+    "High computation for multiple quantiles",
+    "Data sparsity in extreme quantiles"
+  ],
+  "abilities": {
+    "ability": "Quantile Vision",
+    "special_move": "Prediction Ranges",
+    "signature_power": "Uncertainty Mastery",
+    "passive_ability": "Robust Learner"
+  },
+  "created_at": "2026-11-20T11:15:30.727808",
+  "total_submissions": 0,
+  "submissions": []
+}

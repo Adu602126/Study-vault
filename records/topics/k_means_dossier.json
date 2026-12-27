@@ -1,0 +1,22 @@
+{
+  "topic_name": "K-Means",
+  "monster_name": "K-Means",
+  "monster_title": "The Clustering Sage",
+  "category": "General",
+  "stage": 1,
+  "rarity": "RARE",
+  "weaknesses": [
+    "Must specify K in advance",
+    "Assumes spherical clusters of equal size",
+    "Sensitive to outliers and random initialization"
+  ],
+  "abilities": {
+    "ability": "Cluster Wisdom",
+    "special_move": "Centroid Shift",
+    "signature_power": "Clustering Storm",
+    "passive_ability": "Optimal Partition"
+  },
+  "created_at": "2026-11-20T11:23:46.821813",
+  "total_submissions": 0,
+  "submissions": []
+}

@@ -1,0 +1,23 @@
+{
+  "topic_name": "Hierarchical Clustering",
+  "monster_name": "Hierarchical Clustering",
+  "monster_title": "The Cluster Hierophant",
+  "category": "Unsupervised Clustering",
+  "stage": 5,
+  "rarity": "LEGENDARY",
+  "weaknesses": [
+    "O(N^3) Time & O(N^2) Space Complexity",
+    "Greedy Irreversible Merging Mistakes",
+    "Linkage Sensitivity (Single/Complete/Ward)",
+    "Chaining Effect on Elongated Clusters"
+  ],
+  "abilities": {
+    "ability": "Hierarchical Sense",
+    "special_move": "Dendrogram Pulse",
+    "signature_power": "Cluster Tree",
+    "passive_ability": "Structure Insight"
+  },
+  "created_at": "2026-11-20T10:38:01.039466",
+  "total_submissions": 0,
+  "submissions": []
+}

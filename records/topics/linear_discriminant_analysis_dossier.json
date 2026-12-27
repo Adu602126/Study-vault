@@ -1,0 +1,23 @@
+{
+  "topic_name": "Linear Discriminant Analysis",
+  "monster_name": "Linear Discriminant Analysis",
+  "monster_title": "The Classifier Sage",
+  "category": "Dimensionality & Classification",
+  "stage": 3,
+  "rarity": "LEGENDARY",
+  "weaknesses": [
+    "Unequal Covariance Matrices",
+    "Non-Gaussian Distributions",
+    "Small Sample Size Problem (p > n)",
+    "Multimodal Class Boundaries"
+  ],
+  "abilities": {
+    "ability": "Class Separation",
+    "special_move": "Discriminant Shift",
+    "signature_power": "Separation Force",
+    "passive_ability": "Dimensional Wisdom"
+  },
+  "created_at": "2026-11-20T10:38:00.998451",
+  "total_submissions": 0,
+  "submissions": []
+}

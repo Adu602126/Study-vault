@@ -1,0 +1,23 @@
+{
+  "topic_name": "Perceptron",
+  "monster_name": "Perceptron",
+  "monster_title": "The Linear Oracle",
+  "category": "Neural Foundations",
+  "stage": 1,
+  "rarity": "EPIC",
+  "weaknesses": [
+    "XOR Problem",
+    "Non-linear Separation",
+    "Learning Rate Overshooting",
+    "No Margin Optimization"
+  ],
+  "abilities": {
+    "ability": "Linear Decision",
+    "special_move": "Perceptron Step",
+    "signature_power": "Linear Separability",
+    "passive_ability": "Threshold Mind"
+  },
+  "created_at": "2026-11-20T10:38:00.986370",
+  "total_submissions": 0,
+  "submissions": []
+}

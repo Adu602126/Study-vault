@@ -1,0 +1,22 @@
+{
+  "topic_name": "Gaussian Process Classifier",
+  "monster_name": "Gaussian Process Classifier",
+  "monster_title": "The Probabilistic Oracle",
+  "category": "General",
+  "stage": 3,
+  "rarity": "LEGENDARY",
+  "weaknesses": [
+    "O(N^3) matrix inversion cubic scaling",
+    "High memory usage with large datasets",
+    "Kernel selection dependency"
+  ],
+  "abilities": {
+    "ability": "Probabilistic Insight",
+    "special_move": "Kernel Forecast",
+    "signature_power": "Gaussian Confidence",
+    "passive_ability": "Flexible Kernel"
+  },
+  "created_at": "2026-11-20T11:15:30.852872",
+  "total_submissions": 0,
+  "submissions": []
+}

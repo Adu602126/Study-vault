@@ -1,0 +1,22 @@
+{
+  "topic_name": "Support Vector Machine",
+  "monster_name": "SVM",
+  "monster_title": "The Maximum Margin Beast",
+  "category": "General",
+  "stage": 1,
+  "rarity": "LEGENDARY",
+  "weaknesses": [
+    "O(N^2) to O(N^3) quadratic scaling on large datasets",
+    "No direct probabilistic output (requires Platt scaling)",
+    "Sensitive to kernel selection and C/gamma tuning"
+  ],
+  "abilities": {
+    "ability": "Margin Mastery",
+    "special_move": "Kernel Ascension",
+    "signature_power": "Convex Purity",
+    "passive_ability": "Support Vector Focus"
+  },
+  "created_at": "2026-11-20T11:23:46.682821",
+  "total_submissions": 0,
+  "submissions": []
+}

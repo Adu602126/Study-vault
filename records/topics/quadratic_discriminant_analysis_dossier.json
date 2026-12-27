@@ -1,0 +1,22 @@
+{
+  "topic_name": "Quadratic Discriminant Analysis",
+  "monster_name": "Quadratic Discriminant Analysis",
+  "monster_title": "The Class Boundary Master",
+  "category": "General",
+  "stage": 3,
+  "rarity": "LEGENDARY",
+  "weaknesses": [
+    "Parameter explosion (estimates covariance matrix per class)",
+    "Requires large sample size per class",
+    "Singular covariance matrices"
+  ],
+  "abilities": {
+    "ability": "Quadratic Insight",
+    "special_move": "Quadratic Shift",
+    "signature_power": "Class Separation",
+    "passive_ability": "Covariance Awareness"
+  },
+  "created_at": "2026-11-20T11:15:30.794958",
+  "total_submissions": 0,
+  "submissions": []
+}

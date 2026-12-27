@@ -1,0 +1,22 @@
+{
+  "topic_name": "Elliptical Envelope",
+  "monster_name": "Elliptical Envelope",
+  "monster_title": "The Covariance Guardian",
+  "category": "General",
+  "stage": 2,
+  "rarity": "EPIC",
+  "weaknesses": [
+    "Strict Gaussian distribution assumption",
+    "Fails on multimodal distributions",
+    "Sensitive to high contamination rates"
+  ],
+  "abilities": {
+    "ability": "Covariance Shield",
+    "special_move": "Elliptical Guard",
+    "signature_power": "Ellipse Mastery",
+    "passive_ability": "Outlier Filter"
+  },
+  "created_at": "2026-11-20T11:15:30.864340",
+  "total_submissions": 0,
+  "submissions": []
+}

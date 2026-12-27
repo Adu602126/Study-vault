@@ -1,0 +1,22 @@
+{
+  "topic_name": "K-Nearest Neighbors",
+  "monster_name": "K-Nearest Neighbors",
+  "monster_title": "The Neighbor Seer",
+  "category": "General",
+  "stage": 1,
+  "rarity": "RARE",
+  "weaknesses": [
+    "Curse of dimensionality (distance metrics degrade in high dimensions)",
+    "High computational inference time O(N * D)",
+    "Sensitive to noisy instances and unnormalized feature scales"
+  ],
+  "abilities": {
+    "ability": "Neighbor Wisdom",
+    "special_move": "K-Clan Vote",
+    "signature_power": "Proximity Insight",
+    "passive_ability": "Lazy Learner"
+  },
+  "created_at": "2026-11-20T11:23:46.662750",
+  "total_submissions": 0,
+  "submissions": []
+}

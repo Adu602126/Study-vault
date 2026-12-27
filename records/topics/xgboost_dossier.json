@@ -1,0 +1,22 @@
+{
+  "topic_name": "XGBoost",
+  "monster_name": "XGBoost",
+  "monster_title": "The Boosted Phoenix",
+  "category": "General",
+  "stage": 1,
+  "rarity": "LEGENDARY",
+  "weaknesses": [
+    "Extensive hyperparameter tuning space",
+    "Can overfit noisy tabular data if max_depth is unconstrained",
+    "Memory hungry on very wide feature spaces"
+  ],
+  "abilities": {
+    "ability": "Boosted Strength",
+    "special_move": "Gradient Inferno",
+    "signature_power": "Second-Order Hessian",
+    "passive_ability": "Sparsity Aware"
+  },
+  "created_at": "2026-11-20T11:23:46.750759",
+  "total_submissions": 0,
+  "submissions": []
+}

@@ -1,0 +1,23 @@
+{
+  "topic_name": "Extra Tree Regression",
+  "monster_name": "Extra Tree Regression",
+  "monster_title": "The Random Forest Sage",
+  "category": "Ensemble Methods",
+  "stage": 3,
+  "rarity": "LEGENDARY",
+  "weaknesses": [
+    "Higher Bias than Standard Forests",
+    "Susceptible to Irrelevant Noise",
+    "Loss of Interpretability",
+    "Poor Extrapolation Beyond Range"
+  ],
+  "abilities": {
+    "ability": "Random Wisdom",
+    "special_move": "Forest Ensemble",
+    "signature_power": "Extra Power",
+    "passive_ability": "Variance Control"
+  },
+  "created_at": "2026-11-20T10:38:01.003812",
+  "total_submissions": 0,
+  "submissions": []
+}

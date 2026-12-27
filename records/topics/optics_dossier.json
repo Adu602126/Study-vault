@@ -1,0 +1,23 @@
+{
+  "topic_name": "OPTICS",
+  "monster_name": "OPTICS",
+  "monster_title": "The Reach of Density",
+  "category": "Density-Based Clustering",
+  "stage": 4,
+  "rarity": "EPIC",
+  "weaknesses": [
+    "Reachability Plot Threshold Extraction Complexity",
+    "High Dimensional Distance Concentration",
+    "Computational Overhead vs DBSCAN",
+    "Parameter Sensitivity to MinPts and Xi"
+  ],
+  "abilities": {
+    "ability": "Reachability Sense",
+    "special_move": "Cluster Vision",
+    "signature_power": "Density Insight",
+    "passive_ability": "Outlier Guard"
+  },
+  "created_at": "2026-11-20T10:38:01.043800",
+  "total_submissions": 0,
+  "submissions": []
+}

@@ -1,0 +1,22 @@
+{
+  "topic_name": "Mean Shift",
+  "monster_name": "Mean Shift",
+  "monster_title": "The Mode Seeker",
+  "category": "General",
+  "stage": 3,
+  "rarity": "EPIC",
+  "weaknesses": [
+    "Bandwidth parameter h selection is critical and difficult",
+    "Computationally expensive O(T * N^2) mode iterations",
+    "Poor scaling to high-dimensional spaces"
+  ],
+  "abilities": {
+    "ability": "Mode Seeking",
+    "special_move": "Mean Shift Flow",
+    "signature_power": "Density Convergence",
+    "passive_ability": "Kernel Insight"
+  },
+  "created_at": "2026-11-20T11:15:30.921463",
+  "total_submissions": 0,
+  "submissions": []
+}

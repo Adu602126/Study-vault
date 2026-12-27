@@ -1,0 +1,22 @@
+{
+  "topic_name": "Decision Tree",
+  "monster_name": "Decision Tree",
+  "monster_title": "The Branching Sage",
+  "category": "General",
+  "stage": 1,
+  "rarity": "EPIC",
+  "weaknesses": [
+    "High variance / overfitting prone",
+    "Instability from small data perturbations",
+    "Greedy heuristic bias"
+  ],
+  "abilities": {
+    "ability": "Tree Growth",
+    "special_move": "Path of Decisions",
+    "signature_power": "Forest of Choices",
+    "passive_ability": "Interpretable Mind"
+  },
+  "created_at": "2026-11-20T11:15:30.804920",
+  "total_submissions": 0,
+  "submissions": []
+}

@@ -1,0 +1,23 @@
+{
+  "topic_name": "Gaussian Mixture Model (GMM)",
+  "monster_name": "Gaussian Mixture Model (GMM)",
+  "monster_title": "The Mixture Oracle",
+  "category": "Probabilistic Clustering",
+  "stage": 5,
+  "rarity": "LEGENDARY",
+  "weaknesses": [
+    "Local Optima Traps in EM Optimization",
+    "Singular Covariance Collapse (Variance -> 0)",
+    "Gaussian Assumption Violations",
+    "High-Dimensional Covariance Parameter Explosion"
+  ],
+  "abilities": {
+    "ability": "Mixture Modeling",
+    "special_move": "Expectation Spell",
+    "signature_power": "Soft Clustering",
+    "passive_ability": "Gaussian Harmony"
+  },
+  "created_at": "2026-11-20T10:38:01.053773",
+  "total_submissions": 0,
+  "submissions": []
+}

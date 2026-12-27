@@ -1,0 +1,22 @@
+{
+  "topic_name": "SGD Classifier",
+  "monster_name": "SGD Classifier",
+  "monster_title": "The Stochastic Warrior",
+  "category": "General",
+  "stage": 3,
+  "rarity": "LEGENDARY",
+  "weaknesses": [
+    "Feature scaling sensitivity",
+    "Hyperparameter tuning overhead (learning rate schedule)",
+    "Local minima oscillation"
+  ],
+  "abilities": {
+    "ability": "Stochastic Drive",
+    "special_move": "Gradient Strike",
+    "signature_power": "Adaptive Classifier",
+    "passive_ability": "Learning Rate Control"
+  },
+  "created_at": "2026-11-20T11:15:30.759565",
+  "total_submissions": 0,
+  "submissions": []
+}

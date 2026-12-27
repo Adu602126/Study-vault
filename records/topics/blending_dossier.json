@@ -1,0 +1,23 @@
+{
+  "topic_name": "Blending",
+  "monster_name": "Blending",
+  "monster_title": "The Fusion Crocodile",
+  "category": "Meta-Learning",
+  "stage": 4,
+  "rarity": "EPIC",
+  "weaknesses": [
+    "Holdout Data Wastage vs K-Fold Stacking",
+    "Meta-Model Overfitting on Small Validation Sets",
+    "Information Leakage Traps",
+    "Cascading Calibration Errors"
+  ],
+  "abilities": {
+    "ability": "Fusion Insight",
+    "special_move": "Blend Strike",
+    "signature_power": "Synergy Boost",
+    "passive_ability": "Adaptive Blend"
+  },
+  "created_at": "2026-11-20T10:38:01.017602",
+  "total_submissions": 0,
+  "submissions": []
+}

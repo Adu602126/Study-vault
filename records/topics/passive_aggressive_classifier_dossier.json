@@ -1,0 +1,23 @@
+{
+  "topic_name": "Passive Aggressive Classifier",
+  "monster_name": "Passive Aggressive Classifier",
+  "monster_title": "The Subtle Strategist",
+  "category": "Online Learning",
+  "stage": 2,
+  "rarity": "LEGENDARY",
+  "weaknesses": [
+    "High Outlier Sensitivity",
+    "Unbounded Loss in Noisy Streams",
+    "Non-stationary Distributions",
+    "Feature Scaling Dependence"
+  ],
+  "abilities": {
+    "ability": "Threshold Wisdom",
+    "special_move": "Passive Strike",
+    "signature_power": "Balanced Decision",
+    "passive_ability": "Conservative Learning"
+  },
+  "created_at": "2026-11-20T10:38:00.993783",
+  "total_submissions": 0,
+  "submissions": []
+}
