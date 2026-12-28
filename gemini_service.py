@@ -2,10 +2,25 @@ import os
 import json
 import re
 import base64
+import hashlib
 from typing import Dict, Any, List, Optional
 import requests
 
 DEFAULT_MODEL = "gemini-2.5-flash"
+
+PREFERRED_MODELS = [
+    "gemini-2.5-flash",
+    "gemini-2.5-flash-lite",
+    "gemini-3-flash-preview",
+    "gemini-3-flash",
+    "gemini-2.0-flash",
+    "gemini-2.0-flash-lite",
+    "gemini-flash-latest",
+    "gemini-2.5-pro",
+    "gemini-pro-latest",
+]
+
+_DISCOVERED_MODELS_CACHE: Dict[str, List[str]] = {}
 
 def clean_json_text(text: str) -> str:
     """Strip markdown code fence blocks if present."""
@@ -20,15 +35,130 @@ def clean_json_text(text: str) -> str:
 
 class GeminiService:
     def __init__(self, api_key: Optional[str] = None):
-        self.api_key = api_key or os.environ.get("GEMINI_API_KEY", "")
+        self.api_key = (api_key or os.environ.get("GEMINI_API_KEY", "")).strip()
+
+    def _list_available_models(self, force_refresh: bool = False) -> List[str]:
+        """Queries Gemini v1beta ListModels to discover active generateContent models for this API key."""
+        if not self.api_key:
+            return []
+        key_hash = hashlib.md5(self.api_key.encode("utf-8")).hexdigest()
+        if not force_refresh and key_hash in _DISCOVERED_MODELS_CACHE:
+            return _DISCOVERED_MODELS_CACHE[key_hash]
+
+        url = f"https://generativelanguage.googleapis.com/v1beta/models?key={self.api_key}"
+        try:
+            res = requests.get(url, timeout=15)
+            if res.status_code != 200:
+                return []
+            models_data = res.json().get("models", [])
+            supported = []
+            for m in models_data:
+                methods = m.get("supportedGenerationMethods", [])
+                if "generateContent" not in methods:
+                    continue
+                name = m.get("name", "")
+                if name.startswith("models/"):
+                    name = name[len("models/"):]
+                low = name.lower()
+                # Skip specialized non-text/JSON models
+                if any(bad in low for bad in ("embedding", "aqa", "imagen", "veo", "tts", "audio", "robotics", "computer-use")):
+                    continue
+                supported.append(name)
+
+            # Sort by PREFERRED_MODELS order, then flash models, then remaining
+            ordered: List[str] = []
+            for pref in PREFERRED_MODELS:
+                if pref in supported and pref not in ordered:
+                    ordered.append(pref)
+            for m in supported:
+                if "flash" in m.lower() and m not in ordered:
+                    ordered.append(m)
+            for m in supported:
+                if m not in ordered:
+                    ordered.append(m)
+
+            if ordered:
+                _DISCOVERED_MODELS_CACHE[key_hash] = ordered
+            return ordered
+        except Exception:
+            return []
+
+    def _get_candidate_models(self, preferred: str = DEFAULT_MODEL) -> List[str]:
+        """Returns an ordered list of models to try (cached discovered models + sensible defaults)."""
+        key_hash = hashlib.md5(self.api_key.encode("utf-8")).hexdigest() if self.api_key else ""
+        cached = _DISCOVERED_MODELS_CACHE.get(key_hash, [])
+        if cached:
+            return cached
+        candidates = [preferred, "gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.5-flash-lite", "gemini-flash-latest"]
+        deduped: List[str] = []
+        for c in candidates:
+            if c not in deduped:
+                deduped.append(c)
+        return deduped
+
+    def _post_generate_content(self, model: str, payload: Dict[str, Any], timeout: int = 50) -> requests.Response:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={self.api_key}"
+        return requests.post(url, headers={"Content-Type": "application/json"}, json=payload, timeout=timeout)
+
+    def _extract_error_message(self, response: requests.Response) -> str:
+        err_msg = response.text
+        try:
+            err_json = response.json()
+            err_msg = err_json.get("error", {}).get("message", err_msg)
+        except Exception:
+            pass
+        return err_msg
+
+    def _execute_with_model_fallback(self, payload: Dict[str, Any], preferred_model: str = DEFAULT_MODEL, timeout: int = 50) -> str:
+        """Executes generateContent and automatically discovers working models via ListModels on 404."""
+        tried: List[str] = []
+        candidates = self._get_candidate_models(preferred_model)
+        last_response: Optional[requests.Response] = None
+
+        idx = 0
+        discovered_refreshed = False
+        while idx < len(candidates):
+            model = candidates[idx]
+            idx += 1
+            if model in tried:
+                continue
+            tried.append(model)
+
+            try:
+                response = self._post_generate_content(model, payload, timeout=timeout)
+            except requests.exceptions.RequestException as req_err:
+                raise RuntimeError(f"Network error connecting to Gemini API: {str(req_err)}")
+
+            last_response = response
+            if response.status_code == 200:
+                data = response.json()
+                cands = data.get("candidates", [])
+                if not cands:
+                    raise RuntimeError("Gemini returned no candidates.")
+                c_parts = cands[0].get("content", {}).get("parts", [])
+                if not c_parts:
+                    raise RuntimeError("Gemini returned empty content.")
+                return c_parts[0].get("text", "")
+
+            if response.status_code == 404:
+                if not discovered_refreshed:
+                    discovered_refreshed = True
+                    fresh_models = self._list_available_models(force_refresh=True)
+                    for fm in fresh_models:
+                        if fm not in candidates:
+                            candidates.append(fm)
+                continue
+
+            raise RuntimeError(f"Gemini API Error ({response.status_code}): {self._extract_error_message(response)}")
+
+        if last_response is not None:
+            raise RuntimeError(f"Gemini API Error ({last_response.status_code}): {self._extract_error_message(last_response)}")
+        raise RuntimeError("No supported Gemini model found for this API key.")
 
     def _call_gemini_raw(self, prompt: str, system_instruction: str = "", model: str = DEFAULT_MODEL, json_mode: bool = True, image_data: Optional[Dict[str, str]] = None) -> str:
         if not self.api_key:
             raise ValueError("Gemini API Key is missing. Please enter your API key in Settings or set GEMINI_API_KEY.")
 
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={self.api_key}"
-        headers = {"Content-Type": "application/json"}
-        
         parts: List[Dict[str, Any]] = []
 
         if image_data:
@@ -45,10 +175,8 @@ class GeminiService:
         else:
             parts.append({"text": prompt})
 
-        contents = [{"role": "user", "parts": parts}]
-
         payload: Dict[str, Any] = {
-            "contents": contents,
+            "contents": [{"role": "user", "parts": parts}],
             "generationConfig": {
                 "temperature": 0.4,
                 "topP": 0.95,
@@ -59,33 +187,7 @@ class GeminiService:
         if json_mode:
             payload["generationConfig"]["responseMimeType"] = "application/json"
 
-        try:
-            response = requests.post(url, headers=headers, json=payload, timeout=50)
-        except requests.exceptions.RequestException as req_err:
-            raise RuntimeError(f"Network error connecting to Gemini API: {str(req_err)}")
-        
-        if response.status_code != 200:
-            if response.status_code == 404 and model != "gemini-1.5-flash":
-                return self._call_gemini_raw(prompt, system_instruction, model="gemini-1.5-flash", json_mode=json_mode, image_data=image_data)
-            
-            err_msg = response.text
-            try:
-                err_json = response.json()
-                err_msg = err_json.get("error", {}).get("message", err_msg)
-            except Exception:
-                pass
-            raise RuntimeError(f"Gemini API Error ({response.status_code}): {err_msg}")
-
-        data = response.json()
-        candidates = data.get("candidates", [])
-        if not candidates:
-            raise RuntimeError("Gemini returned no candidates.")
-
-        candidate_parts = candidates[0].get("content", {}).get("parts", [])
-        if not candidate_parts:
-            raise RuntimeError("Gemini returned empty content.")
-
-        return candidate_parts[0].get("text", "")
+        return self._execute_with_model_fallback(payload, preferred_model=model, timeout=50)
 
     def scan_card_image(self, b64_data: str, mime_type: str = "image/jpeg") -> Dict[str, Any]:
         """
@@ -324,10 +426,17 @@ Return ONLY a valid JSON object matching this schema:
         except Exception:
             return self._presentation_fallback(topic)
 
-    def evaluate_video_presentation(self, topic: str, video_bytes: bytes, mime_type: str = "video/webm", user_notes: str = "") -> Dict[str, Any]:
+    def evaluate_video_presentation(
+        self,
+        topic: str,
+        video_bytes: Optional[bytes] = None,
+        mime_type: str = "video/webm",
+        user_notes: str = "",
+        video_path: Optional[str] = None
+    ) -> Dict[str, Any]:
         """
         Evaluates a recorded or uploaded video presentation directly with Gemini multimodal input.
-        Ignores physical appearance; transcribes spoken explanation and evaluates knowledge.
+        Supports streaming from disk via video_path to keep container memory low.
         """
         if not self.api_key:
             raise ValueError("Gemini API Key is missing. Please enter your API key in Settings or set GEMINI_API_KEY.")
@@ -344,9 +453,14 @@ Additional Notes/Transcript hint: {user_notes or "None"}
 Return ONLY a valid JSON object matching this schema:
 {schema}
 """
+        file_size = os.path.getsize(video_path) if video_path and os.path.exists(video_path) else len(video_bytes or b"")
+
         # Gemini inline_data supports ~20MB total request payload; use inline_data for <=14MB raw bytes
-        if len(video_bytes) <= 14 * 1024 * 1024:
-            b64_video = base64.b64encode(video_bytes).decode("utf-8")
+        if file_size <= 14 * 1024 * 1024:
+            if video_bytes is None and video_path:
+                with open(video_path, "rb") as vf:
+                    video_bytes = vf.read()
+            b64_video = base64.b64encode(video_bytes or b"").decode("utf-8")
             raw = self._call_gemini_raw(
                 prompt,
                 system_instruction=system_instruction,
@@ -354,21 +468,36 @@ Return ONLY a valid JSON object matching this schema:
                 image_data={"mime_type": mime_type, "data": b64_video}
             )
         else:
-            raw = self._call_gemini_with_file_upload(prompt, system_instruction, video_bytes, mime_type)
+            raw = self._call_gemini_with_file_upload(
+                prompt,
+                system_instruction,
+                file_bytes=video_bytes,
+                mime_type=mime_type,
+                file_path=video_path
+            )
 
         try:
             return json.loads(clean_json_text(raw))
         except Exception:
             return self._presentation_fallback(topic, transcript=user_notes or "Video presentation submitted.")
 
-    def _call_gemini_with_file_upload(self, prompt: str, system_instruction: str, file_bytes: bytes, mime_type: str, model: str = DEFAULT_MODEL) -> str:
-        """Uploads larger video files via Gemini Files API and runs generateContent."""
+    def _call_gemini_with_file_upload(
+        self,
+        prompt: str,
+        system_instruction: str,
+        file_bytes: Optional[bytes] = None,
+        mime_type: str = "video/mp4",
+        model: str = DEFAULT_MODEL,
+        file_path: Optional[str] = None
+    ) -> str:
+        """Uploads larger video files via Gemini Files API (streaming from disk when file_path is given) and runs generateContent."""
         import time
+        file_size = os.path.getsize(file_path) if file_path and os.path.exists(file_path) else len(file_bytes or b"")
         init_url = f"https://generativelanguage.googleapis.com/upload/v1beta/files?key={self.api_key}"
         init_headers = {
             "X-Goog-Upload-Protocol": "resumable",
             "X-Goog-Upload-Command": "start",
-            "X-Goog-Upload-Header-Content-Length": str(len(file_bytes)),
+            "X-Goog-Upload-Header-Content-Length": str(file_size),
             "X-Goog-Upload-Header-Content-Type": mime_type,
             "Content-Type": "application/json",
         }
@@ -381,11 +510,16 @@ Return ONLY a valid JSON object matching this schema:
             raise RuntimeError("Gemini File Upload URL missing in response headers.")
 
         up_headers = {
-            "Content-Length": str(len(file_bytes)),
+            "Content-Length": str(file_size),
             "X-Goog-Upload-Offset": "0",
             "X-Goog-Upload-Command": "upload, finalize",
         }
-        up_res = requests.post(upload_url, headers=up_headers, data=file_bytes, timeout=120)
+        if file_path and os.path.exists(file_path):
+            with open(file_path, "rb") as vf:
+                up_res = requests.post(upload_url, headers=up_headers, data=vf, timeout=300)
+        else:
+            up_res = requests.post(upload_url, headers=up_headers, data=file_bytes, timeout=300)
+
         if up_res.status_code != 200:
             raise RuntimeError(f"Gemini File Upload failed ({up_res.status_code}): {up_res.text}")
 
@@ -394,7 +528,7 @@ Return ONLY a valid JSON object matching this schema:
         file_name = file_info.get("name")
         state_val = file_info.get("state", "ACTIVE")
 
-        for _ in range(15):
+        for _ in range(30):
             if state_val == "ACTIVE":
                 break
             time.sleep(2)
@@ -404,7 +538,6 @@ Return ONLY a valid JSON object matching this schema:
                 if state_val == "FAILED":
                     raise RuntimeError("Gemini failed to process uploaded video.")
 
-        gen_url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={self.api_key}"
         payload = {
             "contents": [{
                 "role": "user",
@@ -415,11 +548,7 @@ Return ONLY a valid JSON object matching this schema:
             }],
             "generationConfig": {"temperature": 0.4, "topP": 0.95, "maxOutputTokens": 2048, "responseMimeType": "application/json"}
         }
-        gen_res = requests.post(gen_url, headers={"Content-Type": "application/json"}, json=payload, timeout=90)
-        if gen_res.status_code != 200:
-            raise RuntimeError(f"Gemini API Error ({gen_res.status_code}): {gen_res.text}")
-        parts = gen_res.json().get("candidates", [{}])[0].get("content", {}).get("parts", [])
-        return parts[0].get("text", "") if parts else ""
+        return self._execute_with_model_fallback(payload, preferred_model=model, timeout=120)
 
     def evaluate_feynman(self, topic: str, explanation: str) -> Dict[str, Any]:
         """

@@ -855,6 +855,15 @@ function handleEvaluationError(detail) {
   }
 }
 
+async function parseJsonSafe(res) {
+  const text = await res.text();
+  try {
+    return JSON.parse(text);
+  } catch (e) {
+    return { detail: text || `HTTP ${res.status}` };
+  }
+}
+
 async function submitVideoPresentation(videoBlobOrFile, filename, transcriptText, transcriptInput) {
   const formData = new FormData();
   formData.append("topic_id", state.activeTopic.id);
@@ -866,11 +875,11 @@ async function submitVideoPresentation(videoBlobOrFile, filename, transcriptText
     method: "POST",
     body: formData
   });
-  const data = await res.json();
+  const data = await parseJsonSafe(res);
   if (res.ok) {
     handlePresentationSuccess(data, transcriptInput);
   } else {
-    handleEvaluationError(data.detail);
+    handleEvaluationError(data.detail || `Server error (${res.status})`);
   }
 }
 
@@ -1032,11 +1041,12 @@ function initCameraAndSpeech() {
         return;
       }
 
-      uploadLabel.textContent = "Uploading & Evaluating...";
+      const sizeMB = (file.size / (1024 * 1024)).toFixed(1);
+      uploadLabel.textContent = `Uploading (${sizeMB} MB)...`;
       try {
         await submitVideoPresentation(file, file.name, transcriptInput.value.trim(), transcriptInput);
       } catch (err) {
-        alert("Network error uploading video presentation");
+        alert("Upload failed: " + (err && err.message ? err.message : "Connection reset or timeout. Try a smaller/compressed video."));
       } finally {
         uploadLabel.textContent = "Upload Video";
         videoFileInput.value = "";

@@ -2,6 +2,8 @@ import os
 import uvicorn
 import base64
 import hashlib
+import shutil
+import tempfile
 from fastapi import FastAPI, HTTPException, Header, Request, Query, UploadFile, File, Form
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse, JSONResponse
@@ -14,8 +16,9 @@ from gemini_service import GeminiService
 
 app = FastAPI(title="Study Arena - Battle of Minds", version="2.5.0")
 
-# Initialize SQLite database
+# Initialize SQLite database & clean up any orphaned partial uploads
 database.init_db()
+dossier_manager.cleanup_orphan_videos()
 
 # Mount static files
 STATIC_DIR = os.path.join(os.path.dirname(__file__), "static")
@@ -408,45 +411,56 @@ async def upload_video_presentation(
     notes: str = Form(""),
     api_key: str = Form("")
 ):
-    """Saves an uploaded or recorded video presentation and evaluates knowledge via Gemini."""
+    """Streams an uploaded or recorded video presentation to temp storage, evaluates via Gemini, and persists results."""
     topic = _fetch_topic_or_404(topic_id)
-    video_bytes = await file.read()
-    if not video_bytes:
-        raise HTTPException(status_code=400, detail="Uploaded video file is empty.")
-
     _, ext = os.path.splitext(file.filename or "")
     if not ext:
         ext = ".webm" if "webm" in (file.content_type or "") else ".mp4"
 
-    saved_video_path = dossier_manager.save_presentation_video(topic["topic_name"], video_bytes, ext=ext)
     mime_type = file.content_type or ("video/webm" if ext == ".webm" else "video/mp4")
-    service = get_service(api_key or None)
+    tmp_fd, tmp_path = tempfile.mkstemp(suffix=ext)
+    os.close(tmp_fd)
 
     try:
-        eval_result = service.evaluate_video_presentation(
-            topic["topic_name"],
-            video_bytes,
-            mime_type=mime_type,
-            user_notes=transcript or notes
-        )
-    except ValueError as ve:
-        # Video is already saved on disk; tell user to add API key for evaluation
-        raise HTTPException(
-            status_code=400,
-            detail=f"Video saved to {saved_video_path}, but evaluation needs an API key: {str(ve)}"
-        )
-    except Exception as e:
-        # If multimodal video failed but user also has a speech transcript, fall back to transcript evaluation
-        if transcript.strip():
-            eval_result = service.evaluate_presentation(topic["topic_name"], transcript, notes)
-        else:
-            raise HTTPException(
-                status_code=500,
-                detail=f"Video saved to {saved_video_path}, but Gemini evaluation failed: {str(e)}"
-            )
+        total_bytes = 0
+        with open(tmp_path, "wb") as out_f:
+            while True:
+                chunk = await file.read(1024 * 1024)
+                if not chunk:
+                    break
+                out_f.write(chunk)
+                total_bytes += len(chunk)
 
-    final_transcript = eval_result.get("transcript") or transcript or f"[Video Presentation: {saved_video_path}]"
-    return _record_presentation_outcome(topic, eval_result, final_transcript, video_file=saved_video_path)
+        if total_bytes == 0:
+            raise HTTPException(status_code=400, detail="Uploaded video file is empty.")
+
+        service = get_service(api_key or None)
+        try:
+            eval_result = service.evaluate_video_presentation(
+                topic["topic_name"],
+                mime_type=mime_type,
+                user_notes=transcript or notes,
+                video_path=tmp_path
+            )
+        except ValueError as ve:
+            raise HTTPException(status_code=400, detail=str(ve))
+        except Exception as e:
+            if transcript.strip():
+                eval_result = service.evaluate_presentation(topic["topic_name"], transcript, notes)
+            else:
+                raise HTTPException(status_code=500, detail=f"Gemini evaluation failed: {str(e)}")
+
+        # Save video file to persistent volume only if safe disk headroom remains
+        saved_video_path = dossier_manager.save_presentation_video_from_path(topic["topic_name"], tmp_path, ext=ext)
+        note_suffix = "" if saved_video_path else " (Video evaluated by Gemini; skipped storing raw file to protect database disk space)"
+        final_transcript = eval_result.get("transcript") or transcript or f"[Video Presentation{note_suffix}]"
+        return _record_presentation_outcome(topic, eval_result, final_transcript, video_file=saved_video_path)
+    finally:
+        if os.path.exists(tmp_path):
+            try:
+                os.remove(tmp_path)
+            except Exception:
+                pass
 
 @app.post("/api/feynman/evaluate")
 def evaluate_feynman(req: FeynmanEvalRequest):

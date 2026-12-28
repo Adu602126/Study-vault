@@ -25,16 +25,97 @@ os.makedirs(USERS_DIR, exist_ok=True)
 os.makedirs(PRESENTATIONS_DIR, exist_ok=True)
 
 
-def save_presentation_video(topic_name: str, video_bytes: bytes, ext: str = ".webm") -> str:
-    """Saves a recorded or uploaded presentation video under records/presentations/ and returns relative path."""
+MIN_RESERVED_BYTES = 80 * 1024 * 1024  # Reserve 80 MB for SQLite & JSON/MD dossiers
+
+
+def cleanup_orphan_videos() -> int:
+    """Deletes unreferenced video files left in PRESENTATIONS_DIR by failed/aborted uploads."""
+    referenced = set()
+    if os.path.exists(TOPICS_DIR):
+        for fname in os.listdir(TOPICS_DIR):
+            if not fname.endswith("_dossier.json"):
+                continue
+            try:
+                with open(os.path.join(TOPICS_DIR, fname), "r", encoding="utf-8") as f:
+                    d = json.load(f)
+                for sub in d.get("submissions", []):
+                    vf = sub.get("video_file", "")
+                    if vf:
+                        referenced.add(os.path.basename(vf))
+            except Exception:
+                pass
+
+    removed = 0
+    if os.path.exists(PRESENTATIONS_DIR):
+        for fname in os.listdir(PRESENTATIONS_DIR):
+            if fname not in referenced:
+                try:
+                    os.remove(os.path.join(PRESENTATIONS_DIR, fname))
+                    removed += 1
+                except Exception:
+                    pass
+    return removed
+
+
+def save_presentation_video_from_path(topic_name: str, src_path: str, ext: str = ".webm") -> str:
+    """Copies a temp video into records/presentations/ if enough free disk space remains."""
+    if not os.path.exists(src_path):
+        return ""
+    file_size = os.path.getsize(src_path)
+    cleanup_orphan_videos()
+
+    try:
+        free_bytes = shutil.disk_usage(PRESENTATIONS_DIR).free
+    except Exception:
+        free_bytes = 0
+
+    if free_bytes < (file_size + MIN_RESERVED_BYTES):
+        return ""
+
     file_slug = sanitize_filename(topic_name) or "presentation"
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
     safe_ext = ext if ext.startswith(".") else f".{ext}"
     filename = f"{file_slug}_{ts}{safe_ext}"
     full_path = os.path.join(PRESENTATIONS_DIR, filename)
-    with open(full_path, "wb") as f:
-        f.write(video_bytes)
-    return os.path.join("records", "presentations", filename).replace("\\", "/")
+
+    try:
+        shutil.copyfile(src_path, full_path)
+        return os.path.join("records", "presentations", filename).replace("\\", "/")
+    except OSError:
+        if os.path.exists(full_path):
+            try:
+                os.remove(full_path)
+            except Exception:
+                pass
+        return ""
+
+
+def save_presentation_video(topic_name: str, video_bytes: bytes, ext: str = ".webm") -> str:
+    """Saves a recorded or uploaded presentation video under records/presentations/ and returns relative path."""
+    cleanup_orphan_videos()
+    try:
+        free_bytes = shutil.disk_usage(PRESENTATIONS_DIR).free
+        if free_bytes < (len(video_bytes) + MIN_RESERVED_BYTES):
+            return ""
+    except Exception:
+        pass
+
+    file_slug = sanitize_filename(topic_name) or "presentation"
+    ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+    safe_ext = ext if ext.startswith(".") else f".{ext}"
+    filename = f"{file_slug}_{ts}{safe_ext}"
+    full_path = os.path.join(PRESENTATIONS_DIR, filename)
+    try:
+        with open(full_path, "wb") as f:
+            f.write(video_bytes)
+        return os.path.join("records", "presentations", filename).replace("\\", "/")
+    except OSError:
+        if os.path.exists(full_path):
+            try:
+                os.remove(full_path)
+            except Exception:
+                pass
+        return ""
 
 def sanitize_filename(name: str) -> str:
     """Turn a topic or card name into a safe file path segment."""
